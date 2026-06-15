@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Young Babarians - Elite Team Dashboard 🏏</title>
+    <!-- Premium Google Font (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --bg-dark: #030712;
+            --navy-deep: #0b1528;
+            --navy-blue: #1e3a8a;
+            --sky-blue: #38bdf8;
+            --sky-glow: rgba(56, 189, 248, 0.15);
+            --pure-white: #ffffff;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--pure-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(30, 58, 138, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.1) 0%, transparent 45%);
+        }
+
+        /* Container Alignment */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 3D Entry Animations */
+        .animate-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero / Header Design */
+        header {
+            padding: 60px 0 40px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-area {
+            display: inline-block;
+        }
+
+        .logo-title {
+            font-size: 46px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--pure-white);
+            line-height: 1;
+        }
+
+        .logo-title span {
+            color: var(--sky-blue);
+            text-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: var(--sky-blue);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-top: 12px;
+            font-weight: 600;
+            display: block;
+        }
+
+        /* Team Overview Counter Cards Grid */
+        .grid-counters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+            margin-bottom: 50px;
+        }
+
+        .counter-card {
+            background: rgba(11, 21, 40, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 3px solid var(--navy-blue);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .counter-card:hover {
+            transform: translateY(-8px);
+            border-top-color: var(--sky-blue);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 15px 35px var(--sky-glow);
+            background: rgba(11, 21, 40, 0.8);
+        }
+
+        .counter-card h3 {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .counter-card p {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--pure-white);
+        }
+
+        /* Section Typography & Titles */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin: 50px 0 24px 0;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--pure-white);
+            white-space: nowrap;
+        }
+
+        .section-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--sky-blue), transparent);
+            margin-left: 20px;
+        }
+
+        /* Data Input Tables Layout */
+        .table-wrapper {
+            background: rgba(11, 21, 40, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow-x: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgba(30, 58, 138, 0.4);
+            color: var(--sky-blue);
+            padding: 18px 24px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        td {
+            padding: 18px 24px;
+            font-size: 14px;
+            color: var(--pure-white);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.2s ease;
+        }
+
+        /* Editable Input Style Hint */
+        .editable-placeholder {
+            color: rgba(255, 255, 255, 0.2);
+            font-style: italic;
+            font-size: 13px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(56, 189, 248, 0.05);
+            color: var(--sky-blue);
+        }
+
+        /* Custom Badges */
+        .premium-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--navy-blue) 0%, rgba(56, 189, 248, 0.3) 100%);
+            border: 1px solid var(--sky-blue);
+            color: var(--pure-white);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        footer span {
+            color: var(--sky-blue);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Premium Branding Header -->
+    <header>
+        <div class="container animate-up" style="animation-delay: 0.1s;">
+            <div class="logo-area">
+                <h1 class="logo-title">Young <span>Babarians</span> 🏏</h1>
+                <span class="tagline">Official Squad Dashboard</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Live Counter Grid -->
+        <div class="grid-counters animate-up" style="animation-delay: 0.2s;">
+            <div class="counter-card">
+                <h3>Total Matches</h3>
+                <p class="editable-placeholder">[00]</p>
+            </div>
+            <div class="counter-card">
+                <h3>Matches Won 🔥</h3>
+                <p class="editable-placeholder">[00]</p>
+            </div>
+            <div class="counter-card">
+                <h3>Matches Lost ❌</h3>
+                <p class="editable-placeholder">[00]</p>
+            </div>
+            <div class="counter-card">
+                <h3>Win Percentage 📈</h3>
+                <p class="editable-placeholder">[00%]</p>
+            </div>
+        </div>
+
+        <!-- Section 1: Batting Department -->
+        <div class="section-header animate-up" style="animation-delay: 0.3s;">
+            <div class="section-title">📊 Squad Batting Statistics</div>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="table-wrapper animate-up" style="animation-delay: 0.4s;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Player Name</th>
+                        <th>Matches</th>
+                        <th>Innings</th>
+                        <th>Total Runs</th>
+                        <th>Highest Score</th>
+                        <th>Average</th>
+                        <th>Strike Rate</th>
+                        <th>100s / 50s</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="editable-placeholder">[Enter Name]</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td><span class="premium-badge">0 / 0</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="editable-placeholder">[Enter Name]</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td><span class="premium-badge">0 / 0</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="editable-placeholder">[Enter Name]</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td><span class="premium-badge">0 / 0</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 2: Bowling Department -->
+        <div class="section-header animate-up" style="animation-delay: 0.5s;">
+            <div class="section-title">⚡ Squad Bowling Statistics</div>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="table-wrapper animate-up" style="animation-delay: 0.6s;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bowler Name</th>
+                        <th>Overs</th>
+                        <th>Maidens</th>
+                        <th>Wickets</th>
+                        <th>Best Bowling</th>
+                        <th>Economy Rate</th>
+                        <th>Average</th>
+                        <th>4w / 5w</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="editable-placeholder">[Enter Name]</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td><span class="premium-badge">0 / 0</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="editable-placeholder">[Enter Name]</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td><span class="premium-badge">0 / 0</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 3: Records Against Opponents -->
+        <div class="section-header animate-up" style="animation-delay: 0.7s;">
+            <div class="section-title">⚔️ Records Against Opponents</div>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="table-wrapper animate-up" style="animation-delay: 0.8s;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Opponent Team</th>
+                        <th>Played</th>
+                        <th>Won</th>
+                        <th>Lost</th>
+                        <th>Highest Team Score</th>
+                        <th>Top Performer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="editable-placeholder">[Opponent Team A]</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="editable-placeholder">[Opponent Team B]</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Premium Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <span>Young Babarians</span>. Designed for elite performance Tracking 🏆</p>
+        </div>
+    </footer>
+
+</body>
+</html>
